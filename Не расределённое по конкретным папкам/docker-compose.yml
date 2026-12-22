@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: netincident
+      POSTGRES_USER: netincident
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-netincident_local_only}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - netincident_final_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netincident -d netincident"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  netincident_final_data:
