@@ -1,7 +1,0 @@
-@model IEnumerable<User>
-@using NetIncident.Models
-@{ ViewData["Title"] = "Пользователи"; }
-<div class="page-heading"><div><div class="eyebrow">АДМИНИСТРИРОВАНИЕ</div><h1>Пользователи</h1><p>Учётные записи, роли и состояние доступа.</p></div><a asp-action="Create" class="btn btn-primary">＋ Создать пользователя</a></div>
-<div class="content-card"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Логин</th><th>Email</th><th>Роль</th><th>Создан</th><th>Доступ</th><th></th></tr></thead><tbody>
-@foreach (User item in Model) { <tr><td class="fw-semibold">@item.Login</td><td>@(item.Email ?? "—")</td><td>@item.Role?.Name</td><td>@item.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</td><td><span class="status-pill @(item.IsActive ? "status-active" : "status-inactive")">@(item.IsActive ? "Активна" : "Отключена")</span></td><td><a asp-action="Edit" asp-route-id="@item.UserId" class="table-action">Изменить</a></td></tr> }
-</tbody></table></div></div>
