@@ -1,0 +1,20 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Вход";
+}
+<div class="login-page">
+    <section class="login-panel">
+        <div class="brand-mark brand-mark-large">N</div>
+        <div class="eyebrow">СетьЛайн · техническая поддержка</div>
+        <h1>Вход в NetIncident</h1>
+        <p class="text-secondary mb-4">Введите логин и пароль своей учётной записи.</p>
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3"><label asp-for="Login" class="form-label">Логин</label><input asp-for="Login" class="form-control form-control-lg" autocomplete="username" autofocus /><span asp-validation-for="Login" class="text-danger"></span></div>
+            <div class="mb-4"><label asp-for="Password" class="form-label">Пароль</label><input asp-for="Password" class="form-control form-control-lg" autocomplete="current-password"/><span asp-validation-for="Password" class="text-danger"></span></div>
+            <button class="btn btn-primary btn-lg w-100" type="submit">Войти в систему</button>
+        </form>
+        <div class="login-foot">Доступ предоставляется в соответствии с назначенной ролью.</div>
+    </section>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

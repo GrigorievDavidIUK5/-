@@ -1,0 +1,28 @@
+@model RequestFormViewModel
+@using NetIncident.Models
+@{
+    ViewData["Title"] = "Новое обращение";
+    bool subscriberMode = User.IsInRole("Абонент");
+}
+<div class="page-heading"><div><div class="eyebrow">РЕГИСТРАЦИЯ</div><h1>Новое обращение</h1><p>Опишите неисправность — обращение будет сохранено в системе.</p></div><a asp-action="Index" class="btn btn-light">← К списку</a></div>
+<div class="content-card form-card">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="row g-3">
+            @if (!subscriberMode)
+            {
+                <div class="col-md-6"><label class="form-label">Абонент <span class="required-mark">*</span></label><select asp-for="SubscriberId" class="form-select"><option value="">Выберите абонента</option>@foreach (Subscriber item in ViewBag.Subscribers) { <option value="@item.SubscriberId">@item.FullName · @item.Address</option> }</select><span asp-validation-for="SubscriberId" class="text-danger"></span></div>
+                <div class="col-md-6"><label asp-for="Source" class="form-label">Источник обращения</label><select asp-for="Source" class="form-select"><option value="Телефон">Телефон</option><option value="Личный кабинет">Личный кабинет</option></select></div>
+            }
+            else
+            {
+                <div class="col-12"><div class="info-note">Обращение будет зарегистрировано от имени вашей учётной записи, адрес и район будут взяты из профиля абонента.</div><input asp-for="Source" type="hidden" value="Личный кабинет" /></div>
+            }
+            <div class="col-md-6"><label asp-for="CategoryId" class="form-label">Категория неисправности <span class="required-mark">*</span></label><select asp-for="CategoryId" class="form-select"><option value="">Выберите категорию</option>@foreach (RequestCategory item in ViewBag.Categories) { <option value="@item.CategoryId">@item.Name</option> }</select><span asp-validation-for="CategoryId" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="PriorityId" class="form-label">Приоритет <span class="required-mark">*</span></label><select asp-for="PriorityId" class="form-select"><option value="">Выберите приоритет</option>@foreach (Priority item in ViewBag.Priorities) { <option value="@item.PriorityId">@item.Name</option> }</select><span asp-validation-for="PriorityId" class="text-danger"></span></div>
+            <div class="col-12"><label asp-for="Description" class="form-label">Описание проблемы <span class="required-mark">*</span></label><textarea asp-for="Description" rows="5" class="form-control" placeholder="Когда возникла проблема, как она проявляется, затрагивает ли несколько устройств..."></textarea><div class="form-hint">Не указывайте пароли и другие секретные данные.</div><span asp-validation-for="Description" class="text-danger"></span></div>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Зарегистрировать обращение</button><a asp-action="Index" class="btn btn-light">Отмена</a></div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

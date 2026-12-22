@@ -1,0 +1,17 @@
+@model RequestEditViewModel
+@using NetIncident.Models
+@{ ViewData["Title"] = "Редактирование обращения №" + Model.RequestId; }
+<div class="page-heading"><div><div class="eyebrow">КАРТОЧКА ОБРАЩЕНИЯ</div><h1>Редактирование обращения №@Model.RequestId</h1><p>Абонент и источник регистрации сохраняются без изменений.</p></div><a asp-action="Details" asp-route-id="@Model.RequestId" class="btn btn-light">← К обращению</a></div>
+<div class="content-card form-card">
+    <form asp-action="Edit" method="post">
+        <input asp-for="RequestId" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-6"><label asp-for="CategoryId" class="form-label">Категория обращения</label><select asp-for="CategoryId" class="form-select"><option value="">Выберите категорию</option>@foreach (RequestCategory item in Model.Categories) { <option value="@item.CategoryId">@item.Name</option> }</select><span asp-validation-for="CategoryId" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="PriorityId" class="form-label">Приоритет</label><select asp-for="PriorityId" class="form-select"><option value="">Выберите приоритет</option>@foreach (Priority item in Model.Priorities) { <option value="@item.PriorityId">@item.Name</option> }</select><span asp-validation-for="PriorityId" class="text-danger"></span></div>
+            <div class="col-12"><label asp-for="Description" class="form-label">Описание проблемы</label><textarea asp-for="Description" class="form-control" rows="6"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Сохранить изменения</button><a asp-action="Details" asp-route-id="@Model.RequestId" class="btn btn-light">Отмена</a></div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
