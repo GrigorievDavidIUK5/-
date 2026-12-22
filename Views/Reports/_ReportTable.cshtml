@@ -1,0 +1,4 @@
+@model IEnumerable<ReportRow>
+@using NetIncident.ViewModels
+@if (!Model.Any()) { <div class="empty-inline">Данных пока нет.</div> }
+else { <div class="table-responsive"><table class="table app-table mb-0"><thead><tr><th>Группа</th><th class="text-end">Количество</th></tr></thead><tbody>@foreach (ReportRow row in Model) { <tr><td>@row.Name</td><td class="text-end fw-semibold">@row.Count</td></tr> }</tbody></table></div> }

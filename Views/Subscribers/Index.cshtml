@@ -1,0 +1,8 @@
+@model IEnumerable<Subscriber>
+@using NetIncident.Models
+@{ ViewData["Title"] = "Абоненты"; }
+<div class="page-heading"><div><div class="eyebrow">КЛИЕНТСКАЯ БАЗА</div><h1>Абоненты</h1><p>Контактные данные и адреса обслуживания.</p></div>@if (User.IsInRole("Администратор") || User.IsInRole("Оператор технической поддержки")) { <a asp-action="Create" class="btn btn-primary">＋ Добавить абонента</a> }</div>
+<div class="content-card mb-4"><form method="get" class="inline-form"><div class="flex-grow-1"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Поиск по имени или телефону" /></div><button class="btn btn-primary" type="submit">Найти</button><a class="btn btn-light" asp-action="Index">Сбросить</a></form></div>
+<div class="content-card"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Абонент</th><th>Телефон</th><th>Адрес</th><th>Район</th><th>Личный кабинет</th><th></th></tr></thead><tbody>
+@foreach (Subscriber item in Model) { <tr><td class="fw-semibold">@item.FullName</td><td>@(item.Phone ?? "—")</td><td>@item.Address</td><td>@item.District?.Name</td><td>@(item.User?.Login ?? "Не подключён")</td><td>@if (User.IsInRole("Администратор") || User.IsInRole("Оператор технической поддержки")) { <a asp-action="Edit" asp-route-id="@item.SubscriberId" class="table-action">Изменить</a> }</td></tr> }
+</tbody></table></div></div>

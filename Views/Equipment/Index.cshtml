@@ -1,0 +1,8 @@
+@model IEnumerable<NetworkEquipment>
+@using NetIncident.Models
+@{ ViewData["Title"] = "Оборудование"; }
+<div class="page-heading"><div><div class="eyebrow">СЕТЕВАЯ ИНФРАСТРУКТУРА</div><h1>Оборудование</h1><p>Учёт оборудования провайдера, связанного с обслуживанием сети.</p></div>@if (User.IsInRole("Администратор")) { <a asp-action="Create" class="btn btn-primary">＋ Добавить устройство</a> }</div>
+<div class="content-card mb-4"><form method="get" class="inline-form"><div class="flex-grow-1"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Название или инвентарный номер" /></div><button class="btn btn-primary" type="submit">Найти</button><a asp-action="Index" class="btn btn-light">Сбросить</a></form></div>
+<div class="content-card"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Название</th><th>Тип</th><th>Инвентарный номер</th><th>Адрес</th><th>Район</th><th>Состояние</th><th></th></tr></thead><tbody>
+@foreach (NetworkEquipment item in Model) { <tr><td class="fw-semibold">@item.Name</td><td>@item.EquipmentType?.Name</td><td>@(item.InventoryNumber ?? "—")</td><td>@(item.Address ?? "—")</td><td>@item.District?.Name</td><td><span class="status-pill @(item.IsActive ? "status-active" : "status-inactive")">@(item.IsActive ? "В эксплуатации" : "Не используется")</span></td><td>@if (ViewBag.CanEdit) { <div class="d-flex gap-2"><a asp-action="Edit" asp-route-id="@item.EquipmentId" class="table-action">Изменить</a><form asp-action="ToggleActive" method="post"><input type="hidden" name="id" value="@item.EquipmentId"/><button class="btn btn-link btn-sm p-0" type="submit">@(item.IsActive ? "Вывести" : "Вернуть")</button></form></div> }</td></tr> }
+</tbody></table></div></div>
