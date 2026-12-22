@@ -1,0 +1,61 @@
+<mxfile host="Electron" agent="NetIncident project">
+  <diagram id="-" name="Последовательность регистрации">
+    <mxGraphModel dx="1013" dy="679" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="650" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fillColor=#ffffff;strokeColor=#000000;fontSize=12;fontColor=#000000;" value="1. Абонент / Оператор&lt;br&gt;Заполняет форму обращения" vertex="1">
+          <mxGeometry height="80" width="290" x="30" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fillColor=#ffffff;strokeColor=#000000;fontSize=12;fontColor=#000000;" value="2. Браузер / Razor View&lt;br&gt;POST /Requests/Create" vertex="1">
+          <mxGeometry height="80" width="290" x="30" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fillColor=#ffffff;strokeColor=#000000;fontSize=12;fontColor=#000000;" value="3. RequestsController&lt;br&gt;Проверяет роль, профиль и поля" vertex="1">
+          <mxGeometry height="80" width="310" x="20" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fillColor=#ffffff;strokeColor=#000000;fontSize=12;fontColor=#000000;" value="4. EF Core / AppDbContext&lt;br&gt;Добавляет запись Requests" vertex="1">
+          <mxGeometry height="80" width="300" x="30" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="1" style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;fontColor=#000000;" value="5. PostgreSQL&lt;br&gt;Возвращает идентификатор" vertex="1">
+          <mxGeometry height="80" width="280" x="40" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fillColor=#ffffff;strokeColor=#000000;fontSize=12;fontColor=#000000;" value="6. AuditService&lt;br&gt;Создаёт событие RequestHistory" vertex="1">
+          <mxGeometry height="80" width="300" x="25" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" parent="1" style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;fontColor=#000000;" value="7. PostgreSQL&lt;br&gt;Сохраняет историю в транзакции" vertex="1">
+          <mxGeometry height="80" width="280" x="35" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;fillColor=#ffffff;strokeColor=#000000;fontSize=12;fontColor=#000000;" value="8. Браузер&lt;br&gt;Переход к карточке обращения" vertex="1">
+          <mxGeometry height="80" width="290" x="30" y="975" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=10;fontColor=#000000;" target="s2" value="POST">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=10;fontColor=#000000;" target="s3" value="HTTP запрос">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=10;fontColor=#000000;" target="s4" value="валидированные данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="s4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=10;fontColor=#000000;" target="s5" value="INSERT Requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="s5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=10;fontColor=#000000;" target="s6" value="RequestId">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="s6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=10;fontColor=#000000;" target="s7" value="INSERT RequestHistory">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="180" y="820" />
+              <mxPoint x="180" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="s7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;fontSize=10;fontColor=#000000;" target="s8" value="сохранено / redirect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
