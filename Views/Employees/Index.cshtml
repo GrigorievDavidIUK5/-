@@ -1,7 +1,0 @@
-@model IEnumerable<Employee>
-@using NetIncident.Models
-@{ ViewData["Title"] = "Сотрудники"; }
-<div class="page-heading"><div><div class="eyebrow">УПРАВЛЕНИЕ ПЕРСОНАЛОМ</div><h1>Сотрудники</h1><p>Специализации и районы обслуживания сотрудников.</p></div>@if (User.IsInRole("Администратор")) { <a asp-action="Create" class="btn btn-primary">＋ Добавить сотрудника</a> }</div>
-<div class="content-card"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Сотрудник</th><th>Должность</th><th>Районы</th><th>Специализации</th><th>Учётная запись</th><th>Состояние</th><th></th></tr></thead><tbody>
-@foreach (Employee item in Model) { <tr><td><div class="fw-semibold">@item.FullName</div><div class="small text-secondary">@item.Phone</div></td><td>@item.Position</td><td>@foreach (EmployeeDistrict link in item.Districts.OrderByDescending(x => x.IsPrimary)) { <div>@link.District?.Name @if (link.IsPrimary) { <span class="mini-tag">Основной</span> }</div> }</td><td>@foreach (EmployeeSpecialization link in item.Specializations.OrderByDescending(x => x.IsPrimary)) { <div>@link.Specialization?.Name @if (link.IsPrimary) { <span class="mini-tag">Основная</span> }</div> }</td><td>@(item.User?.Login ?? "Не привязана")</td><td><span class="status-pill @(item.IsActive ? "status-active" : "status-inactive")">@(item.IsActive ? "Активен" : "Неактивен")</span></td><td>@if (User.IsInRole("Администратор")) { <a asp-action="Edit" asp-route-id="@item.EmployeeId" class="table-action">Изменить</a> }</td></tr> }
-</tbody></table></div></div>

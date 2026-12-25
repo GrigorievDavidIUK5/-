@@ -1,9 +1,0 @@
-@model CatalogItemViewModel
-@{ ViewData["Title"] = Model.Id.HasValue ? "Изменение записи" : "Новая запись"; }
-<div class="page-heading"><div><div class="eyebrow">СПРАВОЧНИК · @Model.CatalogTitle.ToUpperInvariant()</div><h1>@ViewData["Title"]</h1><p>Введите справочное значение.</p></div><a asp-action="Index" asp-route-catalog="@Model.Catalog" class="btn btn-light">← К списку</a></div>
-<div class="content-card form-card"><form asp-action="@(Model.Id.HasValue ? "Edit" : "Create")" method="post"><input asp-for="Id" type="hidden"/><input asp-for="Catalog" type="hidden"/><div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div><div class="row g-3">
-<div class="col-md-8"><label asp-for="Name" class="form-label">Название</label><input asp-for="Name" class="form-control"/><span asp-validation-for="Name" class="text-danger"></span></div>
-@if (Model.Catalog == "priorities") { <div class="col-md-4"><label asp-for="ResponseTime" class="form-label">Время реакции, минут</label><input asp-for="ResponseTime" type="number" min="1" class="form-control"/><span asp-validation-for="ResponseTime" class="text-danger"></span></div> }
-<div class="col-12"><label asp-for="Description" class="form-label">Описание</label><textarea asp-for="Description" class="form-control" rows="3"></textarea></div></div>
-<div class="form-actions"><button class="btn btn-primary" type="submit">Сохранить</button><a asp-action="Index" asp-route-catalog="@Model.Catalog" class="btn btn-light">Отмена</a></div></form></div>
-@section Scripts { <partial name="_ValidationScriptsPartial" /> }
